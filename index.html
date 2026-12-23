@@ -61,7 +61,7 @@ select{width:100%;font-size:20px;padding:12px;margin:4px 0 12px}
 <h2 data-t="bSetup"></h2>
 <label><span data-t="lPass"></span><input id="pass" autocomplete="off"></label>
 <label><span data-t="lDob"></span><input id="dob" type="date"></label>
-<label><span data-t="lCode"></span><select id="code"><option value="">Text message (SMS)</option><option value="email">Email</option></select></label>
+<label><span data-t="lCode"></span><select id="code"><option value="" data-t="oSms"></option><option value="email" data-t="oMail"></option></select></label>
 <label><span data-t="lName"></span><input id="name"></label>
 <label><span data-t="lPhone"></span><input id="phone" type="tel"></label>
 <label><span data-t="lAddr"></span><input id="addr"></label>
@@ -77,15 +77,18 @@ const T={
 hy:{title:"Իմ վիզան",bVisa:"Տեսնել իմ վիզան",bCard:"Օդանավակայանում",bCall:"Զանգել որդուս",bSetup:"Կարգավորումներ",bCopy:"Պատճենել անձնագրի համարը",bOpen:"Բացել պաշտոնական կայքը",back:"← Հետ",save:"Պահպանել",copied:"Պատճենված է",empty:"Նախ լրացրեք կարգավորումները",cardHint:"Ցույց տվեք սա աշխատակցին",
 next:"Առաջ →",day:"օր",month:"ամիս",year:"տարի",w:["Նախ պատճենեք ձեր անձնագրի համարը։","Կայքը կհարցնի ձեր ծննդյան ամսաթիվը։ Գրեք այսպես՝","Կայքը ձեզ կուղարկի 6 թվանշանով կոդ։ Ընտրեք հեռախոսը (SMS)։ Կոդը կգա հաղորդագրությամբ։","Պատրաստ է։ Կայքը անգլերեն է։ Այնտեղ արեք սա՝"],wMail:"Կայքը ձեզ կուղարկի 6 թվանշանով կոդ։ Ընտրեք email։ Կոդը կգա ձեր էլ. փոստին։",
 lPass:"Անձնագրի համարը",lDob:"Ծննդյան ամսաթիվը",lCode:"Ուր է գալիս կոդը",lName:"Որդուս անունը",lPhone:"Որդուս հեռախոսը (+44...)",lAddr:"Հասցեն Անգլիայում",lRet:"Վերադարձի օրը (անգլերեն)",lShare:"Share code (եթե կա)",bLink:"Ստեղծել հղում մայրիկի համար",
-s:["Ընտրեք Passport և սեղմեք Continue։","Տեղադրեք անձնագրի համարը (երկար սեղմեք վանդակի վրա, հետո Paste) և սեղմեք Continue։","Գրեք ձեր ծննդյան ամսաթիվը՝ օր, ամիս, տարի։","Ընտրեք, թե ուր ուղարկել կոդը (SMS կամ email)։","Գրեք ստացած 6 թվանշանը։ Ոչ մեկին մի՛ ասեք այդ կոդը։"]},
+oSms:"Հեռախոս (SMS)",oMail:"Էլ. փոստ (email)",sMail:"Ընտրեք email։",
+s:["Ընտրեք Passport և սեղմեք Continue։","Տեղադրեք անձնագրի համարը (երկար սեղմեք վանդակի վրա, հետո Paste) և սեղմեք Continue։","Գրեք ձեր ծննդյան ամսաթիվը՝ օր, ամիս, տարի։","Ընտրեք հեռախոսը (SMS)։","Գրեք ստացած 6 թվանշանը։ Ոչ մեկին մի՛ ասեք այդ կոդը։"]},
 ru:{title:"Моя виза",bVisa:"Посмотреть мою визу",bCard:"В аэропорту",bCall:"Позвонить сыну",bSetup:"Настройки",bCopy:"Скопировать номер паспорта",bOpen:"Открыть официальный сайт",back:"← Назад",save:"Сохранить",copied:"Скопировано",empty:"Сначала заполните настройки",cardHint:"Покажите это сотруднику",
 next:"Дальше →",day:"день",month:"месяц",year:"год",w:["Сначала скопируйте номер паспорта.","Сайт спросит дату рождения. Введите так:","Сайт пришлёт вам код из 6 цифр. Выберите телефон (SMS). Код придёт сообщением.","Готово. Сайт на английском. Там сделайте так:"],wMail:"Сайт пришлёт вам код из 6 цифр. Выберите email. Код придёт на вашу почту.",
 lPass:"Номер паспорта",lDob:"Дата рождения",lCode:"Куда приходит код",lName:"Имя сына",lPhone:"Телефон сына (+44...)",lAddr:"Адрес в Великобритании",lRet:"Дата возвращения (по-английски)",lShare:"Share code (если есть)",bLink:"Создать ссылку для мамы",
-s:["Выберите Passport и нажмите Continue.","Вставьте номер паспорта (долго нажмите на поле, затем «Вставить») и нажмите Continue.","Введите дату рождения: день, месяц, год.","Выберите, куда прислать код (SMS или email).","Введите 6 цифр из сообщения. Никому не называйте этот код."]},
+oSms:"Телефон (SMS)",oMail:"Эл. почта (email)",sMail:"Выберите email.",
+s:["Выберите Passport и нажмите Continue.","Вставьте номер паспорта (долго нажмите на поле, затем «Вставить») и нажмите Continue.","Введите дату рождения: день, месяц, год.","Выберите телефон (SMS).","Введите 6 цифр из сообщения. Никому не называйте этот код."]},
 en:{title:"My visa",bVisa:"See my visa",bCard:"At the airport",bCall:"Call my son",bSetup:"Setup",bCopy:"Copy passport number",bOpen:"Open the official website",back:"← Back",save:"Save",copied:"Copied",empty:"Fill in Setup first",cardHint:"Show this to the officer",
 next:"Next →",day:"day",month:"month",year:"year",w:["First, copy your passport number.","The website will ask for your date of birth. Type it like this:","The website will send you a 6-number code. Choose your phone (text message). The code will come as a text.","Ready. On the website, do this:"],wMail:"The website will send you a 6-number code. Choose email. The code will come to your email.",
 lPass:"Passport number",lDob:"Date of birth",lCode:"Security code goes to",lName:"Son's name",lPhone:"Son's phone (+44...)",lAddr:"UK address",lRet:"Return date",lShare:"Share code (if you have one)",bLink:"Make a link for mum",
-s:["Choose Passport and press Continue.","Paste your passport number (press and hold the box, then Paste) and press Continue.","Type your date of birth: day, month, year.","Choose where to get the code (text or email).","Type the 6 numbers you receive. Do not tell anyone this code."]}};
+oSms:"Text message (SMS)",oMail:"Email",sMail:"Choose email.",
+s:["Choose Passport and press Continue.","Paste your passport number (press and hold the box, then Paste) and press Continue.","Type your date of birth: day, month, year.","Choose your phone (text message).","Type the 6 numbers you receive. Do not tell anyone this code."]}};
 const $=id=>document.getElementById(id), KEYS=["pass","dob","code","name","phone","addr","ret","share"], LINK=["name","phone","addr","ret","code"];
 const get=k=>{try{return localStorage.getItem(k)||""}catch(e){return ""}};
 const set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
@@ -97,7 +100,7 @@ function showStep(){
 function render(){
   const t=T[lang];document.documentElement.lang=lang;document.title=t.title;
   document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
-  $("steps").replaceChildren(...t.s.map(x=>{const li=document.createElement("li");x.split(/(Passport|Continue)/).forEach(w=>{const c=w==="Passport"?"pick":w==="Continue"?"go":"";if(c){const b=document.createElement("span");b.className=c;b.textContent=w;li.append(b)}else li.append(w)});return li}));
+  $("steps").replaceChildren(...t.s.map((x,i)=>{if(i===3&&get("code")==="email")x=t.sMail;const li=document.createElement("li");x.split(/(Passport|Continue)/).forEach(w=>{const c=w==="Passport"?"pick":w==="Continue"?"go":"";if(c){const b=document.createElement("span");b.className=c;b.textContent=w;li.append(b)}else li.append(w)});return li}));
   t.w.forEach((x,i)=>$("w"+i).textContent=i===2&&get("code")==="email"?t.wMail:x);
   const d=get("dob").split("-");$("dD").textContent=+d[2]||"?";$("dM").textContent=+d[1]||"?";$("dY").textContent=d[0]||"?";
   KEYS.forEach(k=>$(k).value=get(k));showStep();
