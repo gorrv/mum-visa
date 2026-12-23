@@ -16,6 +16,10 @@ li{margin-bottom:12px}
 input{box-sizing:border-box;width:100%;font-size:20px;padding:12px;margin:4px 0 12px;border:2px solid #888;border-radius:10px}
 .card{background:#fff;border-radius:14px;padding:18px;border:2px solid #161616}
 section{display:none}section.on{display:block}
+.step{display:none;font-size:24px}.step.on{display:block}
+.dob{display:flex;gap:10px;text-align:center}.dob div{flex:1;background:#fff;border:2px solid #161616;border-radius:12px;padding:10px 2px;font-size:19px}.dob b{display:block;font-size:36px}
+select{width:100%;font-size:20px;padding:12px;margin:4px 0 12px}
+.go,.pick{display:inline-block;padding:2px 12px;border-radius:6px;font-weight:700}.go{background:#00703c;color:#fff}.pick{border:2px solid #161616;background:#fff}
 </style>
 </head>
 <body><main>
@@ -31,10 +35,13 @@ section{display:none}section.on{display:block}
 
 <section id="visa">
 <h2 data-t="bVisa"></h2>
-<ol id="steps"></ol>
-<button class="alt" id="copy" data-t="bCopy"></button>
-<a class="btn" href="https://view-immigration-status.service.gov.uk/status" target="_blank" rel="noopener" data-t="bOpen"></a>
-<button class="alt" data-go="home" data-t="back"></button>
+<p><b id="prog"></b></p>
+<div class="step"><p id="w0"></p><button id="copy" data-t="bCopy"></button></div>
+<div class="step"><p id="w1"></p><div class="dob"><div><b id="dD"></b><span data-t="day"></span></div><div><b id="dM"></b><span data-t="month"></span></div><div><b id="dY"></b><span data-t="year"></span></div></div></div>
+<div class="step"><p id="w2"></p></div>
+<div class="step"><p id="w3"></p><ol id="steps"></ol><a class="btn" href="https://view-immigration-status.service.gov.uk/status" target="_blank" rel="noopener" data-t="bOpen"></a></div>
+<button id="next" data-t="next"></button>
+<button class="alt" id="prev" data-t="back"></button>
 </section>
 
 <section id="card">
@@ -43,47 +50,73 @@ section{display:none}section.on{display:block}
 <p><b>Hello. I do not speak much English.</b></p>
 <p>I am visiting my son in the UK. I have a Standard Visitor eVisa. It is digital, linked to my passport.</p>
 <p>My son: <b id="cName"></b><br>Phone: <b id="cPhone"></b><br>I will stay at: <b id="cAddr"></b><br>I fly home on: <b id="cRet"></b></p>
+<p id="cShare"></p>
 <p>Please call my son if you have questions.</p>
+<p><b>Airline staff:</b> if you cannot confirm my eVisa, please contact the UK Border Force carrier support hub.</p>
 </div>
 <button class="alt" data-go="home" data-t="back"></button>
 </section>
 
 <section id="setup">
 <h2 data-t="bSetup"></h2>
-<label>Passport number<input id="pass" autocomplete="off"></label>
-<label>Son's name<input id="name"></label>
-<label>Son's phone (+44...)<input id="phone" type="tel"></label>
-<label>UK address<input id="addr"></label>
-<label>Return date<input id="ret" placeholder="20 March 2027"></label>
+<label><span data-t="lPass"></span><input id="pass" autocomplete="off"></label>
+<label><span data-t="lDob"></span><input id="dob" type="date"></label>
+<label><span data-t="lCode"></span><select id="code"><option value="">Text message (SMS)</option><option value="email">Email</option></select></label>
+<label><span data-t="lName"></span><input id="name"></label>
+<label><span data-t="lPhone"></span><input id="phone" type="tel"></label>
+<label><span data-t="lAddr"></span><input id="addr"></label>
+<label><span data-t="lRet"></span><input id="ret" placeholder="20 March 2027"></label>
+<label><span data-t="lShare"></span><input id="share" autocomplete="off"></label>
 <button id="save" data-t="save"></button>
+<button class="alt" id="link" data-t="bLink"></button>
+<button class="alt" data-go="home" data-t="back"></button>
 </section>
 </main>
 <script>
 const T={
 hy:{title:"Իմ վիզան",bVisa:"Տեսնել իմ վիզան",bCard:"Օդանավակայանում",bCall:"Զանգել որդուս",bSetup:"Կարգավորումներ",bCopy:"Պատճենել անձնագրի համարը",bOpen:"Բացել պաշտոնական կայքը",back:"← Հետ",save:"Պահպանել",copied:"Պատճենված է",empty:"Նախ լրացրեք կարգավորումները",cardHint:"Ցույց տվեք սա աշխատակցին",
-s:["Սեղմեք «Պատճենել անձնագրի համարը»։","Սեղմեք «Բացել պաշտոնական կայքը»։ Կայքը անգլերեն է։","Ընտրեք Passport (անձնագիր), տեղադրեք համարը և սեղմեք Continue։","Գրեք ձեր ծննդյան ամսաթիվը՝ օր, ամիս, տարի։","Ընտրեք, թե ուր ուղարկել կոդը (SMS կամ email)։","Գրեք ստացած 6 թվանշանը։ Ոչ մեկին մի՛ ասեք այդ կոդը։"]},
+next:"Առաջ →",day:"օր",month:"ամիս",year:"տարի",w:["Նախ պատճենեք ձեր անձնագրի համարը։","Կայքը կհարցնի ձեր ծննդյան ամսաթիվը։ Գրեք այսպես՝","Կայքը ձեզ կուղարկի 6 թվանշանով կոդ։ Ընտրեք հեռախոսը (SMS)։ Կոդը կգա հաղորդագրությամբ։","Պատրաստ է։ Կայքը անգլերեն է։ Այնտեղ արեք սա՝"],wMail:"Կայքը ձեզ կուղարկի 6 թվանշանով կոդ։ Ընտրեք email։ Կոդը կգա ձեր էլ. փոստին։",
+lPass:"Անձնագրի համարը",lDob:"Ծննդյան ամսաթիվը",lCode:"Ուր է գալիս կոդը",lName:"Որդուս անունը",lPhone:"Որդուս հեռախոսը (+44...)",lAddr:"Հասցեն Անգլիայում",lRet:"Վերադարձի օրը (անգլերեն)",lShare:"Share code (եթե կա)",bLink:"Ստեղծել հղում մայրիկի համար",
+s:["Ընտրեք Passport և սեղմեք Continue։","Տեղադրեք անձնագրի համարը (երկար սեղմեք վանդակի վրա, հետո Paste) և սեղմեք Continue։","Գրեք ձեր ծննդյան ամսաթիվը՝ օր, ամիս, տարի։","Ընտրեք, թե ուր ուղարկել կոդը (SMS կամ email)։","Գրեք ստացած 6 թվանշանը։ Ոչ մեկին մի՛ ասեք այդ կոդը։"]},
 ru:{title:"Моя виза",bVisa:"Посмотреть мою визу",bCard:"В аэропорту",bCall:"Позвонить сыну",bSetup:"Настройки",bCopy:"Скопировать номер паспорта",bOpen:"Открыть официальный сайт",back:"← Назад",save:"Сохранить",copied:"Скопировано",empty:"Сначала заполните настройки",cardHint:"Покажите это сотруднику",
-s:["Нажмите «Скопировать номер паспорта».","Нажмите «Открыть официальный сайт». Сайт на английском.","Выберите Passport (паспорт), вставьте номер и нажмите Continue.","Введите дату рождения: день, месяц, год.","Выберите, куда прислать код (SMS или email).","Введите 6 цифр из сообщения. Никому не называйте этот код."]},
+next:"Дальше →",day:"день",month:"месяц",year:"год",w:["Сначала скопируйте номер паспорта.","Сайт спросит дату рождения. Введите так:","Сайт пришлёт вам код из 6 цифр. Выберите телефон (SMS). Код придёт сообщением.","Готово. Сайт на английском. Там сделайте так:"],wMail:"Сайт пришлёт вам код из 6 цифр. Выберите email. Код придёт на вашу почту.",
+lPass:"Номер паспорта",lDob:"Дата рождения",lCode:"Куда приходит код",lName:"Имя сына",lPhone:"Телефон сына (+44...)",lAddr:"Адрес в Великобритании",lRet:"Дата возвращения (по-английски)",lShare:"Share code (если есть)",bLink:"Создать ссылку для мамы",
+s:["Выберите Passport и нажмите Continue.","Вставьте номер паспорта (долго нажмите на поле, затем «Вставить») и нажмите Continue.","Введите дату рождения: день, месяц, год.","Выберите, куда прислать код (SMS или email).","Введите 6 цифр из сообщения. Никому не называйте этот код."]},
 en:{title:"My visa",bVisa:"See my visa",bCard:"At the airport",bCall:"Call my son",bSetup:"Setup",bCopy:"Copy passport number",bOpen:"Open the official website",back:"← Back",save:"Save",copied:"Copied",empty:"Fill in Setup first",cardHint:"Show this to the officer",
-s:["Press \"Copy passport number\".","Press \"Open the official website\".","Choose Passport, paste the number, press Continue.","Type your date of birth: day, month, year.","Choose where to get the code (text or email).","Type the 6 numbers you receive. Do not tell anyone this code."]}};
-const $=id=>document.getElementById(id), KEYS=["pass","name","phone","addr","ret"];
+next:"Next →",day:"day",month:"month",year:"year",w:["First, copy your passport number.","The website will ask for your date of birth. Type it like this:","The website will send you a 6-number code. Choose your phone (text message). The code will come as a text.","Ready. On the website, do this:"],wMail:"The website will send you a 6-number code. Choose email. The code will come to your email.",
+lPass:"Passport number",lDob:"Date of birth",lCode:"Security code goes to",lName:"Son's name",lPhone:"Son's phone (+44...)",lAddr:"UK address",lRet:"Return date",lShare:"Share code (if you have one)",bLink:"Make a link for mum",
+s:["Choose Passport and press Continue.","Paste your passport number (press and hold the box, then Paste) and press Continue.","Type your date of birth: day, month, year.","Choose where to get the code (text or email).","Type the 6 numbers you receive. Do not tell anyone this code."]}};
+const $=id=>document.getElementById(id), KEYS=["pass","dob","code","name","phone","addr","ret","share"], LINK=["name","phone","addr","ret","code"];
 const get=k=>{try{return localStorage.getItem(k)||""}catch(e){return ""}};
 const set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-let lang=get("lang")||"hy";
+let lang=get("lang")||"hy",step=0;
+function showStep(){
+  document.querySelectorAll(".step").forEach((e,i)=>e.classList.toggle("on",i===step));
+  $("prog").textContent=(step+1)+" / 4";$("next").style.display=step===3?"none":"";scrollTo(0,0);
+}
 function render(){
   const t=T[lang];document.documentElement.lang=lang;document.title=t.title;
   document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
-  $("steps").replaceChildren(...t.s.map(x=>{const li=document.createElement("li");li.textContent=x;return li}));
-  KEYS.forEach(k=>$(k).value=get(k));
+  $("steps").replaceChildren(...t.s.map(x=>{const li=document.createElement("li");x.split(/(Passport|Continue)/).forEach(w=>{const c=w==="Passport"?"pick":w==="Continue"?"go":"";if(c){const b=document.createElement("span");b.className=c;b.textContent=w;li.append(b)}else li.append(w)});return li}));
+  t.w.forEach((x,i)=>$("w"+i).textContent=i===2&&get("code")==="email"?t.wMail:x);
+  const d=get("dob").split("-");$("dD").textContent=+d[2]||"?";$("dM").textContent=+d[1]||"?";$("dY").textContent=d[0]||"?";
+  KEYS.forEach(k=>$(k).value=get(k));showStep();
   $("cName").textContent=get("name");$("cPhone").textContent=get("phone");$("cAddr").textContent=get("addr");$("cRet").textContent=get("ret");
+  $("cShare").textContent=get("share")?"My eVisa share code: "+get("share")+". My date of birth: "+get("dob").split("-").reverse().join("/")+".":"";
   if(get("phone"))$("call").href="tel:"+get("phone").replace(/\s/g,"");else $("call").removeAttribute("href");
 }
 const go=id=>{document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===id));scrollTo(0,0)};
-document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{step=0;showStep();go(b.dataset.go)});
+$("next").onclick=()=>{step++;showStep()};
+$("prev").onclick=()=>{if(step){step--;showStep()}else go("home")};
 document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{lang=b.dataset.l;set("lang",lang);render()});
 $("save").onclick=()=>{KEYS.forEach(k=>set(k,$(k).value.trim()));render();go("home")};
 $("call").onclick=()=>{if(!get("phone"))alert(T[lang].empty)};
-$("copy").onclick=async()=>{const p=get("pass");if(!p)return alert(T[lang].empty);try{await navigator.clipboard.writeText(p);alert(T[lang].copied)}catch(e){prompt("",p)}};
+$("copy").onclick=async()=>{const p=get("pass");if(!p)return alert(T[lang].empty);try{await navigator.clipboard.writeText(p);alert(T[lang].copied);step=1;showStep()}catch(e){prompt("",p)}};
+// The link carries only the son's details, after the #, never the passport number, birth date or share code
+$("link").onclick=async()=>{const q=new URLSearchParams();LINK.forEach(k=>q.set(k,$(k).value.trim()));const u=location.href.split("#")[0]+"#"+q;try{await navigator.clipboard.writeText(u);alert(T[lang].copied)}catch(e){prompt("",u)}};
+const hash=location.hash.slice(1);
+if(hash&&hash!==get("src")){const q=new URLSearchParams(hash);LINK.forEach(k=>{if(q.has(k))set(k,q.get(k))});set("src",hash)}
 render();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
